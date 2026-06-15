@@ -1,6 +1,6 @@
 package com.tarefas.model;
 
-public enum Tarefas {
+public enum Status {
     PENDENTE,
     CONCLUIDO,
     REABERTA
