@@ -1,5 +1,6 @@
 package com.tarefas.controller;
 
+import com.tarefas.model.Status;
 import com.tarefas.model.Tarefa;
 import com.tarefas.service.TarefaService;
 import jakarta.validation.Valid;
@@ -10,18 +11,19 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/alunos")
+@RequestMapping("/tarefas")
 public class TarefaController {
     @Autowired
     private TarefaService tarefaService;
 
     @GetMapping
-    public List<Tarefa> listarTodos() {
-        return tarefaService.listarTodos();
+    public List<Tarefa> listarTodas() {
+        return tarefaService.listarTodas();
     }
 
     @PostMapping
     public ResponseEntity<Tarefa> criarTarefa(@Valid @RequestBody Tarefa tarefa) {
+        tarefa.setStatus(Status.PENDENTE);
         Tarefa salvo = tarefaService.criarTarefa(tarefa);
         return ResponseEntity.status(201).body(salvo);
     }

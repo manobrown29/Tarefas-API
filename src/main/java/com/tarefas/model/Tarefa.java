@@ -26,7 +26,6 @@ public class Tarefa {
     private LocalDateTime dtVencimento;
     private LocalDateTime dtConclusao;
 
-    @NotNull(message = "Por favor insira o status")
     @Enumerated(EnumType.STRING)
     private Status status;
 }

@@ -5,6 +5,8 @@ import com.tarefas.model.Tarefa;
 import com.tarefas.repository.TarefaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -25,9 +27,7 @@ public class TarefaService {
                 .orElseThrow(() -> new RuntimeException("Tarefa não encontrada!"));
         tarefaExist.setTitulo(tarefa.getTitulo());
         tarefaExist.setDescricao(tarefa.getDescricao());
-        tarefaExist.setDtConclusao(tarefa.getDtConclusao());
         tarefaExist.setDtVencimento(tarefa.getDtVencimento());
-        tarefaExist.setStatus(tarefa.getStatus());
 
         return tarefaRepository.save(tarefaExist);
     }
@@ -49,6 +49,7 @@ public class TarefaService {
         Tarefa tarefa = buscarTarefaId(id); //procura tarefa
 
         tarefa.setStatus(Status.CONCLUIDO);
+        tarefa.setDtConclusao(LocalDateTime.now());
         return tarefaRepository.save(tarefa);
 
     }
